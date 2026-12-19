@@ -439,3 +439,8 @@ footer a { color:#7fb3e6; }
   .portal-grid { gap:.45rem; }
   .portal-tile { min-height:2.65rem; padding:.4rem .2rem; font-size:.85rem; }
 }
+
+/* 全宽覆盖基础主题容器限制 */
+.container, .wrap > .container { width:100% !important; max-width:none !important; }
+@media (min-width:38em) { .container { width:100% !important; max-width:none !important; } }
+@media (min-width:56em) { .container { width:100% !important; max-width:none !important; } }
