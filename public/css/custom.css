@@ -342,8 +342,8 @@ body { margin:0; background:#f5f5f5; color:#333; font-family:"Times New Roman","
 a { color:#1a5a96; text-decoration:none; }
 a:hover { color:inherit; }
 .wrap { width:100%; max-width:100%; overflow-x:hidden; }
-.container { max-width:58rem; margin:0 auto; padding:0 1rem; box-sizing:border-box; }
-.wrap > .container { max-width:58rem; }
+.container { width:100%; max-width:none; margin:0 auto; padding:0 1rem; box-sizing:border-box; }
+.wrap > .container { width:100%; max-width:none; }
 
 /* ===== 政府网站外观：页头白底、左对齐站名、顶部红色细线 ===== */
 .masthead { width:100%; background:#fff; border-bottom:1px solid #e3e3e3; padding:1.25rem 0 1rem; margin-bottom:0; }
@@ -352,7 +352,7 @@ a:hover { color:inherit; }
 .masthead-title a:hover { color:inherit; }
 
 /* ===== 主内容白底细边框 ===== */
-.content { background:#fff; border:1px solid #e8e8e8; padding:1.25rem 1.4rem .9rem; }
+.content { width:100%; box-sizing:border-box; background:#fff; border:0; border-radius:0; padding:1rem 1.4rem .9rem; }
 
 /* ===== 首页内容区：置顶块 + 最新文章 ===== */
 .home-section { margin-bottom: 1.1rem; }
@@ -417,12 +417,12 @@ footer a { color:#7fb3e6; }
 
 @media (max-width:38em) {
   html { font-size:17px; }
-  .container { padding:0 1.1rem; }
+  .container { padding:0 1rem; }
   .masthead { padding:1.1rem 0 .9rem; }
   .masthead-title { font-size:1.35rem; }
   .scroll-banner-track { padding:.35rem 1rem; font-size:.78rem; }
   .portal-column { padding:.5rem .8rem; font-size:.88rem; }
-  .content { padding:1rem .9rem .7rem; }
+  .content { padding:1rem 1rem .7rem; }
   .post-item { padding:.7rem 0; }
   .post-item h3 { font-size:1.05rem; }
   .post-item p { font-size:.8rem; }
