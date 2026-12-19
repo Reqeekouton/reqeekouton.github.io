@@ -400,7 +400,9 @@ hr { border:0; border-top:1px solid #ddd; margin:.8rem 0 1rem; }
 /* ===== 顶部自定义滚动横幅 ===== */
 .scroll-banner { width:100%; max-width:100%; overflow:hidden; touch-action:pan-y; background:#f7f9fc; border-bottom:1px solid #d9e1eb; }
 .scroll-banner-track { display:flex; gap:2.5rem; width:max-content; padding:.4rem 1rem; color:#5d6b78; font-size:.82rem; line-height:1.5; white-space:nowrap; animation:scroll-banner 24s linear infinite; }
-@keyframes scroll-banner { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.scroll-banner-content { display:flex; flex:none; gap:2.5rem; align-items:center; }
+@media (prefers-reduced-motion: reduce) { .scroll-banner-track { animation:none; } }
+@keyframes scroll-banner { from { transform:translateX(0); } to { transform:translateX(var(--banner-loop-distance, -50%)); } }
 
 /* ===== 正文里的政府网站栏目条 ===== */
 .portal-columns { display:flex; flex-wrap:wrap; align-items:stretch; margin:0 0 1rem; border-bottom:1px solid #1a5a96; }
