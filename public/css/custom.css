@@ -356,9 +356,9 @@ a:hover { color:inherit; }
 
 /* ===== 首页内容区：置顶块 + 最新文章 ===== */
 .home-section { margin-bottom: 1.1rem; }
-.pinned-block { padding: 1rem 0 .85rem; background: #fff; border-bottom: 1px solid #e8e8e8; }
-.pinned-block .container { max-width: 38rem; text-align: center; }
-.pinned-block .featured-item { padding: 0; text-align: center; }
+.pinned-block { width:100%; padding:1rem; background:#fff; }
+.pinned-block .container { width:100%; max-width:none; text-align:center; padding:0 .7rem; }
+.pinned-block .featured-item { display:block; padding:0; text-align:center; }
 .pinned-block .featured-item h3 { margin: 0 0 .25rem; font-size: 1.35rem; line-height: 1.45; color: #2f648f; font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Heiti SC", sans-serif; font-weight: 400; letter-spacing: .01em; }
 .pinned-block .featured-item p { max-width: 22rem; margin: 0 auto; font-size: .8rem; line-height: 1.7; color: #777; text-align: center; }
 .home-section-title {
@@ -429,3 +429,13 @@ footer a { color:#7fb3e6; }
 }
 
 
+
+/* ===== 政府网站入口块（首页底部） ===== */
+.portal-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.55rem; margin:0 0 1rem; }
+.portal-tile { display:flex; align-items:center; justify-content:center; min-height:2.9rem; padding:.45rem .35rem; background:#fff; border:1px solid #dde2e8; color:#24282e; font-size:.96rem; text-align:center; text-decoration:none; white-space:nowrap; }
+.portal-tile:hover, .portal-tile:focus { color:#24282e; border-color:#cfd8e2; }
+.portal-tile.active { color:#1a5a96; border-color:#b8cfe7; background:#f4f9fe; }
+@media (max-width:38em) {
+  .portal-grid { gap:.45rem; }
+  .portal-tile { min-height:2.65rem; padding:.4rem .2rem; font-size:.85rem; }
+}
