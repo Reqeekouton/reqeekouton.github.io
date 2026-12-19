@@ -5,7 +5,6 @@ layout: default
 {% assign signer = page.doc_signer | default: issuer %}
 {% capture header_text %}{% if page.doc_header %}{{ page.doc_header }}{% else %}{{ issuer }}文件{% endif %}{% endcapture %}
 <div class="container"><div class="content">
-  {% include portal-nav.html current="home" %}
 <article class="post document">
   <header class="document-header">
     {% if page.doc_secret or page.doc_urgency or page.doc_copy_number %}

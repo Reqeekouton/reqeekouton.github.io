@@ -4,7 +4,6 @@ layout: default
 <div class="container"><div class="content"><div class="page">
   {% assign current = '' %}
   {% if page.title == '关于' %}{% assign current = 'about' %}{% elsif page.title == '友链' %}{% assign current = 'links' %}{% elsif page.title == '标签一览' %}{% assign current = 'tags' %}{% endif %}
-  {% include portal-nav.html current=current %}
   <h2 class="page-title">{{ page.title }}</h2>
   <hr>
   <div class="page-content">

@@ -352,7 +352,7 @@ a:hover { color:inherit; }
 .masthead-title a:hover { color:inherit; }
 
 /* ===== 主内容白底细边框 ===== */
-.content { width:100%; box-sizing:border-box; background:#fff; border:0; border-radius:0; padding:1rem 1.4rem .9rem; }
+.content { width:100%; box-sizing:border-box; background:#fff; border:0; border-radius:0; padding:1rem 0 .9rem; }
 
 /* ===== 首页内容区：置顶块 + 最新文章 ===== */
 .home-section { margin-bottom: 1.1rem; }
@@ -422,7 +422,7 @@ footer a { color:#7fb3e6; }
   .masthead-title { font-size:1.35rem; }
   .scroll-banner-track { padding:.35rem 1rem; font-size:.78rem; }
   .portal-column { padding:.5rem .8rem; font-size:.88rem; }
-  .content { padding:1rem 1rem .7rem; }
+  .content { padding:1rem 0 .7rem; }
   .post-item { padding:.7rem 0; }
   .post-item h3 { font-size:1.05rem; }
   .post-item p { font-size:.8rem; }
@@ -444,3 +444,8 @@ footer a { color:#7fb3e6; }
 .container, .wrap > .container { width:100% !important; max-width:none !important; }
 @media (min-width:38em) { .container { width:100% !important; max-width:none !important; } }
 @media (min-width:56em) { .container { width:100% !important; max-width:none !important; } }
+
+/* 非主页内容全宽，文字保留左右留白 */
+.container > .content > .page,
+.container > .content > .post { padding-left: 1rem; padding-right: 1rem; }
+@media (max-width:38em) { .container > .content > .page, .container > .content > .post { padding-left: 1rem; padding-right: 1rem; } }
