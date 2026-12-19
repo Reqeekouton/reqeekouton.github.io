@@ -3,13 +3,8 @@
 
   {% include head.html %}
 
-  <body class="sidebar-overlay">
+  <body>
 
-
-    {% include sidebar.html %}
-
-    <!-- Wrap is the content to shift when toggling the sidebar. We wrap the
-         content to avoid any CSS collisions with our real content. -->
     <div class="wrap">
       <div class="masthead">
         <div class="container">
@@ -20,18 +15,17 @@
         </div>
       </div>
 
-      <div class="container content">
-        {{ content }}
+      <div class="scroll-banner" aria-label="滚动横幅">
+        <div class="scroll-banner-track">
+          <span>{{ site.title }}</span><span>故事 · 设定 · 杂谈</span><span>{{ site.description }}</span><span>{{ site.title }}</span><span>故事 · 设定 · 杂谈</span><span>{{ site.description }}</span>
+        </div>
       </div>
-      
-  {% include footer.html %}
-      
+
+      {{ content }}
+
+      {% include footer.html %}
     </div>
-    
 
-    <label for="sidebar-checkbox" class="sidebar-toggle"></label>
-
-    <script src='{{ site.baseurl }}/public/js/script.js'></script>
     <script src='{{ site.baseurl }}/public/js/copy-code.js'></script>
   <script type="text/javascript">
 var sc_project=13109257; 

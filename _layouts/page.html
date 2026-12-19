@@ -1,8 +1,10 @@
 ---
 layout: default
 ---
-
-<div class="page">
+<div class="container"><div class="content"><div class="page">
+  {% assign current = '' %}
+  {% if page.title == '关于' %}{% assign current = 'about' %}{% elsif page.title == '友链' %}{% assign current = 'links' %}{% elsif page.title == '标签一览' %}{% assign current = 'tags' %}{% endif %}
+  {% include portal-nav.html current=current %}
   <h2 class="page-title">{{ page.title }}</h2>
   <hr>
   <div class="page-content">
@@ -17,9 +19,8 @@ layout: default
       {% unless forloop.last %}, {% endunless %}
     {% endfor %}
   </div>
-{% endif %}
-
-</div>
+  {% endif %}
+</div></div></div>
 <script src="https://giscus.app/client.js"
         data-repo="Reqeekouton/reqeekouton.github.io"
         data-repo-id="R_kgDOMqZMUA"

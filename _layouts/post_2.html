@@ -1,17 +1,16 @@
 ---
 layout: default
 ---
-
-<div class="post">
+<div class="container"><div class="content"><div class="post">
+  {% include portal-nav.html current='home' %}
   <div class="meta-title">
-<h2 class="post-title">{{ page.title }}</br>
-<span style="font-size:50%;"><strong>作者：</strong>{{ page.author }}</span>
-</h2>
-</div>
+    <h2 class="post-title">{{ page.title }}<br>
+    <span style="font-size:50%;"><strong>作者：</strong>{{ page.author }}</span>
+    </h2>
+  </div>
   <div class="post-content">
     {{ content }}
   </div>
-  
   {% if page.tags %}
   <div class="post-tags">
     <span>标签：</span>
@@ -20,21 +19,16 @@ layout: default
       {% unless forloop.last %}, {% endunless %}
     {% endfor %}
   </div>
-{% endif %}
+  {% endif %}
 </div>
 <hr>
 <div class="post-nav">
-  {% if page.previous %}
-    <a href="{{ page.previous.url }}"> << {{ page.previous.title }}  </a>
-  {% endif %}
-
+  {% if page.previous %}<a href="{{ page.previous.url }}"> << {{ page.previous.title }}  </a>{% endif %}
   <span> | {{ page.title }} | </span>
-
-  {% if page.next %}
-    <a href="{{ page.next.url }}"> {{ page.next.title }}>> </a>
-  {% endif %}
+  {% if page.next %}<a href="{{ page.next.url }}"> {{ page.next.title }}>> </a>{% endif %}
 </div>
-      <hr>
+<hr>
+</div></div>
 <script src="https://giscus.app/client.js"
         data-repo="Reqeekouton/reqeekouton.github.io"
         data-repo-id="R_kgDOMqZMUA"

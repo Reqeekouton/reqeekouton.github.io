@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% assign issuer = page.doc_issuer | default: site.title %}
+{% assign signer = page.doc_signer | default: issuer %}
+{% capture header_text %}{% if page.doc_header %}{{ page.doc_header }}{% else %}{{ issuer }}文件{% endif %}{% endcapture %}
+<div class="container"><div class="content">
+  {% include portal-nav.html current="home" %}
+<article class="post document">
+  <header class="document-header">
+    {% if page.doc_secret or page.doc_urgency or page.doc_copy_number %}
+    <div class="document-topmarks">
+      {% if page.doc_copy_number %}<span>份号：{{ page.doc_copy_number }}</span>{% endif %}
+      {% if page.doc_secret or page.doc_urgency %}<span>{% if page.doc_secret %}密级：{{ page.doc_secret }}{% endif %}{% if page.doc_secret and page.doc_urgency %}　{% endif %}{% if page.doc_urgency %}紧急程度：{{ page.doc_urgency }}{% endif %}</span>{% endif %}
+    </div>
+    {% endif %}
+    <p class="document-office">{{ header_text | strip }}</p>
+    {% if page.doc_number %}<p class="document-number">{{ page.doc_number }}</p>{% endif %}
+  </header>
+  <div class="document-rule" role="presentation"></div>
+  <h1 class="document-title">{{ page.title }}</h1>
+  {% if page.doc_recipient %}<p class="document-recipient">{{ page.doc_recipient }}</p>{% endif %}
+  <div class="post-content document-content">{{ content }}</div>
+  {% if page.doc_attachment %}<p class="document-attachment">{{ page.doc_attachment | newline_to_br }}</p>{% endif %}
+  <div class="document-sign">
+    <p class="document-signer">{{ signer }}</p>
+    <p class="document-date">{% if page.doc_date %}{{ page.doc_date }}{% else %}{{ page.date | date: "%Y年%m月%d日" }}{% endif %}</p>
+    {% if page.doc_seal %}<span class="document-seal" aria-hidden="true">{{ signer }}</span>{% endif %}
+  </div>
+  {% if page.doc_note %}<p class="document-note">{{ page.doc_note }}</p>{% endif %}
+  {% if page.doc_cc or page.doc_printer or page.doc_print_date %}
+  <footer class="document-record">
+    {% if page.doc_cc %}<p><span>抄送：</span>{{ page.doc_cc }}</p>{% endif %}
+    {% if page.doc_printer %}<p><span>印发机关：</span>{{ page.doc_printer }}</p>{% endif %}
+    {% if page.doc_print_date %}<p><span>印发日期：</span>{{ page.doc_print_date }}</p>{% endif %}
+  </footer>
+  {% endif %}
+</article>
+</div></div>
