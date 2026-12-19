@@ -16,8 +16,9 @@
       track.appendChild(content.cloneNode(true));
     }
 
-    // 每 45px/秒走一格，最少 12 秒
-    var duration = Math.max(12, unitWidth / 45);
+    // 速度按文案长度调整：文字越长滚动越慢，越短越快
+    var textLength = content.textContent.trim().length;
+    var duration = Math.max(6, Math.min(45, textLength * 0.35));
     track.style.setProperty('--banner-loop-distance', (-copies / 2 * unitWidth) + 'px');
     track.style.animationDuration = duration.toFixed(1) + 's';
   }
