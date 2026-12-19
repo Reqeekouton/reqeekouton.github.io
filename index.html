@@ -24,7 +24,7 @@ title: 主页
   <div class="content">
     {% include portal-nav.html current='home' %}
     <section class="home-section" aria-labelledby="latest-title">
-      <h2 class="home-section-title" id="latest-title"><span class="section-label">最新文章</span><a class="more" href="{{ '/archive/' | relative_url }}">更多 &gt;&gt;</a></h2>
+      <h2 class="home-section-title" id="latest-title"><span class="section-label">最新文章</span><a class="more" href="{{ '/archive' | relative_url }}">更多 &gt;&gt;</a></h2>
       <div class="latest-list">
       {% for post in non_sticky_posts limit:3 %}
         <a class="post-item" href="{{ post.url | relative_url }}"><h3>{{ post.title }}</h3><p><strong>发布于：</strong>{{ post.date | date: "%Y年%m月%d日" }}</p><p>{{ post.excerpt | strip_html | truncate: 35 }}</p></a>
