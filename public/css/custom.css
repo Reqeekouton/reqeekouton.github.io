@@ -453,3 +453,46 @@ footer a { color:#7fb3e6; }
 .content > .page, .content > .post { padding-left: 1rem; padding-right: 1rem; }
 .content > .latest-list { padding-left: 1rem; padding-right: 1rem; }
 .content > .home-section-title { margin-left: 1rem; margin-right: 1rem; }
+
+/* ===== 关于页面版块排版 ===== */
+.page-content h3 { margin:1.9rem 0 .8rem; padding-bottom:.35rem; border-bottom:1px solid #e3e8ee; font-size:1.12rem; line-height:1.4; }
+.page-content h3:first-child { margin-top:.4rem; }
+.page-content h4 { margin:1.35rem 0 .45rem; padding-left:.55rem; border-left:3px solid #1a5a96; font-size:1rem; line-height:1.4; }
+.page-content p { margin:.35rem 0 .75rem; line-height:1.75; }
+.page-content hr { margin:1.6rem 0; border:0; border-top:1px solid #e3e8ee; }
+.page-content ul { margin:.4rem 0 .2rem; padding-left:1.25rem; }
+.page-content li { margin:.4rem 0; line-height:1.7; }
+
+/* ===== 关于页社交媒体图标 ===== */
+.social-links { display:flex; flex-wrap:wrap; gap:.6rem; margin:.9rem 0 1.2rem; }
+.social-link { display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .8rem; background:#fff; border:1px solid #dde2e8; color:#24282e; font-size:.9rem; text-decoration:none; }
+.social-link:hover, .social-link:focus { color:#1a5a96; border-color:#b8cfe7; background:#f4f9fe; }
+.social-link svg { width:1.15rem; height:1.15rem; fill:currentColor; flex:none; }
+@media (max-width:38em) { .social-link { font-size:.82rem; padding:.4rem .65rem; } .social-link svg { width:1rem; height:1rem; } }
+
+/* ===== 关于页游戏图标（应用图标） ===== */
+.game-links { display:flex; flex-wrap:wrap; align-items:stretch; gap:.7rem; margin:.9rem 0 1.2rem; }
+.game-link { display:inline-flex; align-items:center; gap:.6rem; padding:.5rem .9rem .5rem .55rem; background:#fff; border:1px solid #dde2e8; color:#24282e; font-size:.92rem; line-height:1.3; text-decoration:none; }
+.game-link:hover, .game-link:focus { color:#1a5a96; border-color:#b8cfe7; background:#f4f9fe; }
+.game-link .game-logo { width:2rem; height:2rem; margin:0; border-radius:.55rem; object-fit:cover; flex:none; display:block; }
+.game-link span { white-space:nowrap; }
+@media (max-width:38em) { .game-link { font-size:.84rem; padding:.45rem .7rem .45rem .45rem; gap:.45rem; } .game-link .game-logo { width:1.6rem; height:1.6rem; border-radius:.45rem; } }
+
+/* ===== 关于页游戏 UID 弹窗 ===== */
+.game-link { cursor:pointer; font-family:inherit; }
+.game-modal[hidden] { display:none; }
+.game-modal { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:1rem; }
+.game-modal-backdrop { position:absolute; inset:0; background:rgba(20,30,40,.45); }
+.game-modal-panel { position:relative; width:min(20rem,100%); background:#fff; border:1px solid #dde2e8; border-radius:.6rem; padding:1.4rem 1.4rem 1.2rem; text-align:center; box-shadow:0 12px 32px rgba(0,0,0,.18); }
+.game-modal-title { margin:0 0 .9rem; font-size:1.05rem; color:#1a5a96; }
+.game-modal-label { margin:0; font-size:.78rem; color:#7a8494; letter-spacing:.04em; }
+.game-modal-uid { margin:.25rem 0 1rem; font-size:1.5rem; font-weight:700; letter-spacing:.03em; word-break:break-all; color:#24282e; }
+.game-modal-desc { margin:-.6rem 0 1rem; font-size:.82rem; line-height:1.6; color:#5b6675; }
+.game-modal-actions { display:flex; justify-content:center; gap:.7rem; margin-top:.3rem; }
+.game-modal-copy { display:inline-block; min-width:7rem; padding:.5rem 1.2rem; border:1px solid #1a5a96; background:#1a5a96; color:#fff; font-size:.9rem; font-family:inherit; border-radius:.35rem; cursor:pointer; }
+.game-modal-dismiss { display:inline-block; min-width:5rem; padding:.5rem 1rem; border:1px solid #dde2e8; background:#fff; color:#5b6675; font-size:.9rem; font-family:inherit; border-radius:.35rem; cursor:pointer; }
+.game-modal-dismiss:hover, .game-modal-dismiss:focus { color:#24282e; background:#f4f9fe; }
+.game-modal-copy:hover, .game-modal-copy:focus { background:#164a7c; border-color:#164a7c; }
+.game-modal-close { position:absolute; top:-.9rem; right:-.9rem; width:2.2rem; height:2.2rem; padding:0; border:1px solid #dde2e8; background:#fff; color:#5b6675; font-size:1.4rem; line-height:1; border-radius:50%; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.12); }
+.game-modal-close:hover, .game-modal-close:focus { color:#24282e; background:#f4f9fe; }
+@media (max-width:38em) { .game-modal-close { top:-.7rem; right:-.7rem; width:2rem; height:2rem; font-size:1.25rem; } }
