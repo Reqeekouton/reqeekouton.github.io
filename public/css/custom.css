@@ -330,7 +330,7 @@ body {
 /* ===== 正式站点外观（与确认预览一致） ===== */
 
 /* ===== 基础（来自当前线上样式的精简版） ===== */
-html, body { width:100%; overflow-x:hidden; touch-action:pan-y; }
+html, body { width:100%; overflow-x:hidden; }
 body { margin:0; background:#f5f5f5; color:#333; font-family:"Times New Roman","Noto Serif SC",serif; }
 a { color:#1a5a96; text-decoration:none; }
 a:hover { color:inherit; }
@@ -391,7 +391,7 @@ hr { border:0; border-top:1px solid #ddd; margin:.8rem 0 1rem; }
 .pagination a { color:#1a5a96; }
 
 /* ===== 顶部自定义滚动横幅 ===== */
-.scroll-banner { width:100%; max-width:100%; overflow:hidden; touch-action:pan-y; background:#f7f9fc; border-bottom:1px solid #d9e1eb; }
+.scroll-banner { width:100%; max-width:100%; overflow:hidden; background:#f7f9fc; border-bottom:1px solid #d9e1eb; }
 .scroll-banner-track { display:flex; gap:2.5rem; width:max-content; padding:.4rem 1rem; color:#5d6b78; font-size:.82rem; line-height:1.5; white-space:nowrap; animation:scroll-banner 24s linear infinite; }
 .scroll-banner-content { display:flex; flex:none; gap:2.5rem; align-items:center; }
 @media (prefers-reduced-motion: reduce) { .scroll-banner-track { animation:none; } }
@@ -496,3 +496,196 @@ footer a { color:#7fb3e6; }
 .game-modal-close { position:absolute; top:-.9rem; right:-.9rem; width:2.2rem; height:2.2rem; padding:0; border:1px solid #dde2e8; background:#fff; color:#5b6675; font-size:1.4rem; line-height:1; border-radius:50%; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.12); }
 .game-modal-close:hover, .game-modal-close:focus { color:#24282e; background:#f4f9fe; }
 @media (max-width:38em) { .game-modal-close { top:-.7rem; right:-.7rem; width:2rem; height:2rem; font-size:1.25rem; } }
+
+
+/* ===== 桌面端优化（min-width） ===== */
+/* 宽屏时内容不再贴边：正文限制阅读宽度，其余区块居中 */
+@media (min-width: 48em) {
+  html { font-size: 17px; }
+  body { line-height: 1.75; }
+
+  /* 内容区统一内边距 */
+  .content { padding: 1.6rem 0 1.4rem; }
+
+  /* 文字内容限制行宽，保证舒适阅读（约 45–75 字符/行） */
+  .page, .post { max-width: 52em; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+
+  /* 首页区块与底部入口：与正文同宽居中 */
+  .home-section, .portal-grid { max-width: 52em; margin-left: auto; margin-right: auto; padding-left: 2rem; padding-right: 2rem; }
+  .pinned-block .container { max-width: 52em; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+
+  /* 页头站名居中与正文对齐 */
+  .masthead { padding: 1.5rem 0 1.25rem; }
+  .masthead .container { max-width: 52em; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+  .masthead-title { font-size: 1.7rem; }
+
+  /* 列表行更宽松 */
+  .post-item { padding: 1rem 0 .9rem; }
+  .post-item h3 { font-size: 1.15rem; }
+  .post-item p { font-size: .86rem; }
+  .latest-list { border-top-color: #e8e8e8; }
+
+  /* 首页底部入口三列等宽 */
+  .portal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .portal-tile { min-height: 3.1rem; font-size: 1rem; }
+
+  /* 关于页社交/游戏链接多列排布 */
+  .social-links, .game-links { gap: .8rem; }
+  .game-link { padding: .6rem 1rem .6rem .65rem; font-size: .95rem; }
+  .game-link .game-logo { width: 2.2rem; height: 2.2rem; }
+
+  /* 弹窗在大屏下略大一些 */
+  .game-modal-panel { width: min(24rem, 100%); padding: 1.7rem 1.7rem 1.4rem; }
+  .game-modal-uid { font-size: 1.7rem; }
+
+  /* 文章正文排版 */
+  .post-content p { margin-bottom: 1.1rem; }
+  .post-content, .page-content { font-size: 1rem; line-height: 1.9; }
+  .document { max-width: 52em; margin: 0 auto; padding: 2rem 2.4rem 2.4rem; }
+}
+
+
+html { color-scheme: light; }
+@media (prefers-color-scheme: dark) { html { color-scheme: dark; } }
+
+/* ===== 暗色模式（prefers-color-scheme） =====
+   遵循 WCAG 2.2 AA：正文 ≥4.5:1、大号/图标 ≥3:1。
+   不采用纯黑背景（避免文字光晕与高对比疲劳），用深灰层级区分表面。 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dk-page: #14161a;
+    --dk-surface: #1c1f24;
+    --dk-raised: #23272e;
+    --dk-text: #e3e6eb;
+    --dk-text-strong: #f2f4f7;
+    --dk-text-muted: #9aa3ae;
+    --dk-link: #7cb3e8;
+    --dk-border: #2f343c;
+    --dk-border-soft: #272b31;
+  }
+
+  html, body { background: var(--dk-page); color: var(--dk-text); }
+  body { background: var(--dk-page); }
+
+  a { color: var(--dk-link); }
+
+  /* 页头 */
+  .masthead { background: var(--dk-surface); border-bottom-color: var(--dk-border); }
+  .masthead-title, .masthead-title a { color: var(--dk-text-strong); }
+
+  /* 内容区 */
+  .content { background: var(--dk-surface); }
+  .pinned-block { background: var(--dk-surface); }
+  .pinned-block .featured-item h3 { color: var(--dk-link); }
+  .pinned-block .featured-item p { color: var(--dk-text-muted); }
+
+  .home-section-title { color: var(--dk-link); border-bottom-color: var(--dk-border); }
+  .home-section-title .more, .home-section-title .more:hover { color: var(--dk-link); }
+  .home-section-title .section-label::before { background: var(--dk-link); }
+  .featured-item h3 { color: var(--dk-text-strong); }
+  .featured-item p { color: var(--dk-text-muted); }
+  .featured-item .badge { color: var(--dk-link); }
+  .latest-list { border-top-color: var(--dk-border); }
+
+  .post-item { border-bottom-color: var(--dk-border); }
+  .post-item h3, .post-item:hover h3 { color: var(--dk-text-strong); }
+  .post-item p, .post-item p strong { color: var(--dk-text-muted); }
+  .post-pin { color: #f08a8a; }
+
+  hr { border-top-color: var(--dk-border); }
+  .pagination { color: var(--dk-text-muted); }
+  .pagination a { color: var(--dk-link); }
+
+  /* 横幅 */
+  .scroll-banner { background: #20242b; border-bottom-color: var(--dk-border); }
+  .scroll-banner-track { color: var(--dk-text-muted); }
+
+  /* 栏目条 */
+  .portal-columns { border-bottom-color: var(--dk-link); }
+  .portal-column { color: var(--dk-text); border-right-color: var(--dk-border); }
+  .portal-column.active { color: var(--dk-link); }
+  .portal-column.active::after { background: var(--dk-link); }
+  .portal-column:hover, .portal-column:focus { color: var(--dk-text); }
+
+  /* 首页入口块 */
+  .portal-tile { background: var(--dk-raised); border-color: var(--dk-border); color: var(--dk-text); }
+  .portal-tile:hover, .portal-tile:focus { color: var(--dk-text); border-color: #3c434c; }
+  .portal-tile.active { color: var(--dk-link); border-color: var(--dk-link); background: #1e2a36; }
+
+  /* 页脚 */
+  footer { background: #0f1114; color: #c3cad3; }
+  footer p { color: #c3cad3; }
+  footer a { color: #8fc0ec; }
+
+  /* 文章/页面文字 */
+  .post-title, .page-title, h1, h2, h3, h4, h5, h6 { color: var(--dk-text-strong); }
+  .post-content, .page-content { color: var(--dk-text); }
+  .doc-hei, .doc-kai, .doc-fang { color: var(--dk-text); }
+
+  /* 公文版式 */
+  .document { background: var(--dk-surface); border-color: var(--dk-border); color: var(--dk-text); }
+  .document-title { color: var(--dk-text-strong); }
+  .document-content h2, .document-content h3, .document-content h4,
+  .document-content h5, .document-content h6 { color: var(--dk-text-strong); }
+  .document-content blockquote { color: var(--dk-text); }
+
+  /* 关于页版块 */
+  .page-content h3 { border-bottom-color: var(--dk-border); }
+  .page-content h4 { border-left-color: var(--dk-link); }
+  .page-content hr { border-top-color: var(--dk-border); }
+
+  /* 关于页社交/游戏链接 */
+  .social-link, .game-link { background: var(--dk-raised); border-color: var(--dk-border); color: var(--dk-text); }
+  .social-link:hover, .social-link:focus,
+  .game-link:hover, .game-link:focus { color: var(--dk-link); border-color: #3c434c; background: #1e2a36; }
+  .social-link svg { fill: currentColor; }
+
+  /* 友链卡片（若使用） */
+  .friend-link { background: var(--dk-raised); border-color: var(--dk-border); }
+  .friend-title a { color: var(--dk-text-strong); }
+  .friend-subtitle { color: var(--dk-text-muted); }
+
+  /* 弹窗 */
+  .game-modal-backdrop { background: rgba(0, 0, 0, .6); }
+  .game-modal-panel { background: var(--dk-surface); border-color: var(--dk-border); box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+  .game-modal-title { color: var(--dk-link); }
+  .game-modal-label { color: var(--dk-text-muted); }
+  .game-modal-uid { color: var(--dk-text-strong); }
+  .game-modal-desc { color: var(--dk-text-muted); }
+  .game-modal-copy { background: var(--dk-link); border-color: var(--dk-link); color: #0f1114; }
+  .game-modal-copy:hover, .game-modal-copy:focus { background: #9cc6ee; border-color: #9cc6ee; }
+  .game-modal-dismiss { background: var(--dk-raised); border-color: var(--dk-border); color: var(--dk-text); }
+  .game-modal-dismiss:hover, .game-modal-dismiss:focus { color: var(--dk-text-strong); background: #2a2f37; }
+  .game-modal-close { background: var(--dk-raised); border-color: var(--dk-border); color: var(--dk-text-muted); }
+  .game-modal-close:hover, .game-modal-close:focus { color: var(--dk-text-strong); background: #2a2f37; }
+
+  /* 代码块与引用 */
+  code, pre { background: #20242b; color: var(--dk-text); }
+  pre, pre code { border-color: var(--dk-border); }
+  blockquote { color: var(--dk-text-muted); border-left-color: var(--dk-border); }
+
+  /* 表格 */
+  table { color: var(--dk-text); }
+  th { background: #20242b; }
+  tr:nth-child(even) td { background: #181b20; }
+}
+
+
+/* ===== 移动端：缩放与触摸优化 ===== */
+/* 允许双指缩放（已移除 touch-action 限制），并保证触摸目标足够大。 */
+@media (max-width: 48em) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+
+  /* 触摸目标不小于 44px（WCAG 2.2 目标尺寸 / 移动可用性） */
+  .social-link, .game-link, .portal-tile { min-height: 2.75rem; }
+  .post-item { min-height: 44px; }
+  .game-modal-copy, .game-modal-dismiss { min-height: 2.75rem; }
+  .game-modal-close { width: 2.6rem; height: 2.6rem; }
+
+  /* 长内容换行，避免横向溢出 */
+  .post-content, .page-content, .document-content { overflow-wrap: break-word; }
+  .post-content img, .page-content img { max-width: 100%; height: auto; }
+  pre, code { overflow-x: auto; max-width: 100%; }
+  table { display: block; overflow-x: auto; max-width: 100%; }
+}
