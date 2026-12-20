@@ -24,6 +24,7 @@ permalink: /:categories/:title
 # 文件处理
 exclude: 
   - README.md
+  - docs
 
 # 插件配置
 plugins:
