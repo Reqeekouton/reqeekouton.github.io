@@ -1,0 +1,6 @@
+{%- assign first_excerpt = include.post.excerpt | strip_html | normalize_whitespace | replace: '&#32;', ' ' | replace: '&nbsp;', ' ' | strip -%}
+{%- assign excerpt_text = first_excerpt -%}
+{%- if excerpt_text == '' or excerpt_text == '前言' or excerpt_text == '简介：' -%}
+  {%- assign excerpt_text = include.post.content | strip_html | normalize_whitespace | strip -%}
+{%- endif -%}
+{{- excerpt_text | truncate: include.length | strip -}}
