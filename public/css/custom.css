@@ -317,6 +317,10 @@ body {
 .document-content h2 { font-family:'Noto Sans SC','SimHei','Heiti SC',sans-serif; font-weight:400; }
 .document-content h3 { font-family:'KaiTi','STKaiti',serif; font-weight:400; }
 .document-content h4,.document-content h5,.document-content h6 { font-family:'Times New Roman','FangSong','STFangsong',serif; font-weight:400; }
+.document-content p.doc-hei { font-family:'Noto Sans SC','SimHei','Heiti SC',sans-serif; }
+.document-content p.doc-kai { font-family:'KaiTi','STKaiti',serif; }
+.document-content p.doc-fang { font-family:'Times New Roman','FangSong','STFangsong',serif; }
+.document-content p.doc-heading { text-indent:2em; }
 .document-content blockquote { margin:.6em 0; padding:.2em 1em; color:#333; border-left:2px solid #c8161d; background:transparent; }
 .document-content blockquote p { text-indent:2em; }
 .document-sign { position:relative; margin-top:2.2rem; padding-right:1.2em; line-height:1.8; text-align:right; }
