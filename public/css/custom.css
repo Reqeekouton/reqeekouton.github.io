@@ -320,7 +320,7 @@ body {
 .document-content p.doc-hei { font-family:'Noto Sans SC','SimHei','Heiti SC',sans-serif; }
 .document-content p.doc-kai { font-family:'KaiTi','STKaiti',serif; }
 .document-content p.doc-fang { font-family:'Times New Roman','FangSong','STFangsong',serif; }
-.document-content p.doc-heading { text-indent:2em; }
+.document-content p.doc-heading { text-indent:2em; margin-top: .6em; margin-bottom: .3em; }
 .document-content blockquote { margin:.6em 0; padding:.2em 1em; color:#333; border-left:2px solid #c8161d; background:transparent; }
 .document-content blockquote p { text-indent:2em; }
 .document-sign { position:relative; margin-top:2.2rem; padding-right:1.2em; line-height:1.8; text-align:right; }
@@ -689,3 +689,33 @@ html { color-scheme: light; }
   pre, code { overflow-x: auto; max-width: 100%; }
   table { display: block; overflow-x: auto; max-width: 100%; }
 }
+
+/* ===== 方正字体（书宋版公文模板用） ===== */
+@font-face {
+  font-family: 'FZShuSong';
+  src: url('/public/fonts/FangZhengShuSong-GBK.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FZXiaoBiaoSong';
+  src: url('/public/fonts/FZXiaoBiaoSong.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FZHeiTi';
+  src: url('/public/fonts/FZHeiTi-GBK.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ===== 书宋版公文版式（document_shusong） ===== */
+.document-shusong .document { font-family:'FZShuSong','FangZhengShuSong-GBK','Noto Serif SC',serif; }
+.document-shusong .document-title { font-family:'FZXiaoBiaoSong','FZShuSong','Noto Serif SC',serif; font-weight:400; }
+.document-shusong .document-content { font-family:'FZShuSong','Noto Serif SC',serif; }
+.document-shusong .document-content h2,
+.document-shusong .document-content p.doc-hei { font-family:'FZHeiTi','Noto Sans SC','SimHei',sans-serif; font-weight:400; }
+.document-shusong .document-content h3,
+.document-shusong .document-content p.doc-kai { font-family:'KaiTi','STKaiti',serif; }
+.document-shusong .document-content h4,
+.document-shusong .document-content h5,
+.document-shusong .document-content h6,
+.document-shusong .document-content p.doc-fang { font-family:'FZShuSong','Noto Serif SC',serif; font-weight:400; }

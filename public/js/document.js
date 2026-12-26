@@ -4,7 +4,7 @@
     if (!text) return '';
     // 标题行末不带标点；普通正文列举（如“因为：（一）……”）不换标题字体
     if (/[。！？；：，、,.!?;:]$/.test(text)) return '';
-    if (/^一、|^[1-9][0-9]*、/.test(text)) return 'hei';
+    if (/^[一二三四五六七八九十]+、|^[1-9][0-9]*、/.test(text)) return 'hei';
     if (/^（[一二三四五六七八九十]+）|^\([一二三四五六七八九十]+\)/.test(text)) return 'kai';
     if (/^[1-9][0-9]*[.．、]/.test(text)) return 'fang';
     if (/^（[1-9][0-9]*）|^\([1-9][0-9]*\)/.test(text)) return 'fang';
