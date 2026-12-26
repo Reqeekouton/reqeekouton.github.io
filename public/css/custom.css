@@ -9,18 +9,21 @@ Times New Roman
 
 @font-face {
     font-family: 'FangSong';
-    src: url('https://cdn.jsdelivr.net/gh/Reqeekouton/reqeekouton.github.io@91f4d12bd2c52ee1329b1c08b1f97692eb02030f/public/fonts/Fangsong_GB2312.ttf') format('truetype');
+    src: url('/public/fonts/Fangsong_GB2312.woff2') format('woff2');
+    font-display: swap;
 }
 
 
 @font-face {
     font-family: 'KaiTi';
-    src: url('https://cdn.jsdelivr.net/gh/Reqeekouton/reqeekouton.github.io@0ad4244f9ec7ab35dd05313cd1e05d7e80b68d4c/public/fonts/Kaiti_GB2312.ttf') format('truetype');
+    src: url('/public/fonts/Kaiti_GB2312.woff2') format('woff2');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'Times New Roman';
-    src: url('https://cdn.jsdelivr.net/gh/Reqeekouton/reqeekouton.github.io@8119b1dbc6d72918c0692f3fb2a13cb4bbd85596/public/fonts/Times%20New%20Roman.ttf') format('truetype');
+    src: url('/public/fonts/TimesNewRoman.woff2') format('woff2');
+    font-display: swap;
 }
 
 .name{
