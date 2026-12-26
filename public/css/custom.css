@@ -146,6 +146,17 @@ background-color: #6d6b82;
 	font-family: 'KaiTi', 'STKaiti', 'Times New Roman', serif;
 	font-size: 0.75em;
 	font-weight: 400 !important;
+	margin-top: 1.6rem;
+	padding-top: .7rem;
+	text-align: left;
+	position: relative;
+	}
+.post-tags::before{
+	content: "";
+	display: block;
+	width: 3.5rem;
+	border-top: 2px solid #bbb;
+	margin-bottom: .6rem;
 	}
 	
  .post-tags a {
@@ -643,6 +654,10 @@ html { color-scheme: light; }
   .game-link:hover, .game-link:focus { color: var(--dk-link); border-color: #3c434c; background: #1e2a36; }
   .social-link svg { fill: currentColor; }
 
+  /* 文章标签 */
+  .post-tags::before { border-top-color: var(--dk-border); }
+  .post-tags a { color: var(--dk-link); }
+  .post-tags a:hover { color: var(--dk-link); }
   /* 友链卡片（若使用） */
   .friend-link { background: var(--dk-raised); border-color: var(--dk-border); }
   .friend-title a { color: var(--dk-text-strong); }
