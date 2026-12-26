@@ -1,6 +1,0 @@
-<nav class="portal-columns" aria-label="站点栏目">
-  <a class="portal-column{% if include.current == 'home' or page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}" target="_blank" rel="noopener noreferrer">主页</a>
-  <a class="portal-column{% if include.current == 'about' or page.title == '关于' %} active{% endif %}" href="{{ '/about' | relative_url }}" target="_blank" rel="noopener noreferrer">关于</a>
-  <a class="portal-column{% if include.current == 'links' or page.title == '友链' %} active{% endif %}" href="{{ '/links' | relative_url }}" target="_blank" rel="noopener noreferrer">友链</a>
-  <a class="portal-column{% if include.current == 'tags' or page.title == '标签一览' %} active{% endif %}" href="{{ '/tag-list' | relative_url }}" target="_blank" rel="noopener noreferrer">标签一览</a>
-</nav>
